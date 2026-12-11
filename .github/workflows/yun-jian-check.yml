@@ -1,0 +1,25 @@
+name: Yun Jian Courtyard Checks
+on:
+  push:
+    paths:
+      - "yun-jian-xiao-yuan/**"
+      - ".github/workflows/yun-jian-check.yml"
+  pull_request:
+    paths:
+      - "yun-jian-xiao-yuan/**"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check game JavaScript syntax
+        run: node --check yun-jian-xiao-yuan/game.js
+      - name: Validate project JSON
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('yun-jian-xiao-yuan/game.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('yun-jian-xiao-yuan/project.config.json','utf8'))"
+      - name: Check required entry files
+        run: test -s yun-jian-xiao-yuan/index.html && test -s yun-jian-xiao-yuan/game.js
