@@ -15,14 +15,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Check game JavaScript syntax
+      - name: Check prototype JavaScript syntax
         run: node --check yun-jian-xiao-yuan/game.js
       - name: Validate project JSON
         run: |
           node -e "JSON.parse(require('fs').readFileSync('yun-jian-xiao-yuan/game.json','utf8'))"
           node -e "JSON.parse(require('fs').readFileSync('yun-jian-xiao-yuan/project.config.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('yun-jian-xiao-yuan/production/release-matrix.json','utf8'))"
+      - name: Typecheck shared production core
+        working-directory: yun-jian-xiao-yuan/production
+        run: |
+          npm install --no-audit --no-fund
+          npm run typecheck
       - name: Check required entry files
         run: test -s yun-jian-xiao-yuan/index.html && test -s yun-jian-xiao-yuan/game.js
-      - name: Type-check shared production core
-        working-directory: yun-jian-xiao-yuan/production
-        run: npm install --no-audit --no-fund && npm run typecheck
