@@ -23,3 +23,6 @@ jobs:
           node -e "JSON.parse(require('fs').readFileSync('yun-jian-xiao-yuan/project.config.json','utf8'))"
       - name: Check required entry files
         run: test -s yun-jian-xiao-yuan/index.html && test -s yun-jian-xiao-yuan/game.js
+      - name: Type-check shared production core
+        working-directory: yun-jian-xiao-yuan/production
+        run: npm install --no-audit --no-fund && npm run typecheck
