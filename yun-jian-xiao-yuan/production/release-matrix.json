@@ -1,0 +1,10 @@
+{
+  "product": "云间小院",
+  "targets": {
+    "wechat": { "displayName": "云间小院", "runtime": "微信小游戏", "status": "core-adapter-contract", "requiredBeforeRelease": ["真实 AppID", "服务端登录换取 session", "云开发或自有后端", "隐私保护指引", "微信支付服务端签名", "小游戏审核"] },
+    "android": { "displayName": "Cloud Courtyard", "runtime": "Cocos Creator Android", "status": "native-bridge-contract", "requiredBeforeRelease": ["Cocos Creator 工程与资源", "Android 签名密钥", "Google Play Console 账号", "Play Billing 集成", "隐私政策与数据安全表单", "真机测试与商店审核"] },
+    "ios": { "displayName": "Cloud Courtyard", "runtime": "Cocos Creator iOS / Xcode", "status": "native-bridge-contract", "requiredBeforeRelease": ["Cocos Creator 工程与资源", "Apple Developer 账号", "签名证书与描述文件", "StoreKit 集成", "隐私营养标签与隐私政策", "iPhone/iPad 真机测试与商店审核"] }
+  },
+  "locales": ["zh-CN", "en", "ar", "es", "ja", "ko"],
+  "monetization": { "ads": "opt-in rewarded only; disabled until provider and consent flow are configured", "payments": "server-verified receipts only; no client-trusted currency grants" }
+}
