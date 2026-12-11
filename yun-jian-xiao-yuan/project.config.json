@@ -1,0 +1,20 @@
+{
+  "description": "云间小院 - 国风江南治愈系模拟经营微信小游戏",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true
+  },
+  "compileType": "game",
+  "libVersion": "3.6.5",
+  "appid": "touristappid",
+  "projectname": "yun-jian-xiao-yuan",
+  "condition": {}
+}
