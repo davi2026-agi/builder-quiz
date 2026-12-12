@@ -1,5 +1,5 @@
-import { _decorator, Component, Label, Node } from "cc";
-import type { DecorId, GameScreen, RuntimeSnapshot, YunJianRuntimeHost } from "./runtime-contract";
+import { _decorator, Component, Label, Node, director } from "cc";
+import type { GameScreen, RuntimeSnapshot, YunJianRuntimeHost } from "./runtime-contract";
 
 const { ccclass, property } = _decorator;
 
@@ -33,7 +33,7 @@ export class YunJianCourtyardScene extends Component {
   private unsubscribe: (() => void) | null = null;
 
   onEnable(): void {
-    this.node.on("yun-jian-runtime-ready", this.onRuntimeReady, this);
+    director.on("yun-jian-runtime-ready", this.onRuntimeReady, this);
     this.bind(this.dailyRewardButton, () => this.run(() => this.host!.runtime.claimDaily()));
     this.bind(this.puzzleButton, () => this.navigate("puzzle"));
     this.bind(this.teaHouseButton, () => this.run(() => this.host!.runtime.serveOrder("spring-tea")));
@@ -42,7 +42,7 @@ export class YunJianCourtyardScene extends Component {
   }
 
   onDisable(): void {
-    this.node.off("yun-jian-runtime-ready", this.onRuntimeReady, this);
+    director.off("yun-jian-runtime-ready", this.onRuntimeReady, this);
     this.unsubscribe?.();
     this.unsubscribe = null;
     this.unbind(this.dailyRewardButton);
