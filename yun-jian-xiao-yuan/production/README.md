@@ -11,6 +11,7 @@
 - `src/puzzle-engine.test.ts`：棋盘生成、匹配、交换和首通奖励单元测试。
 - `src/client-runtime.ts`：框架无关的客户端运行层，负责启动本地访客存档、页面导航、签到、关卡结果、茶馆订单、装饰、宠物和旧物修复；可供 Cocos Creator 场景组件订阅状态。
 - `src/client-runtime.test.ts`：启动存档、状态订阅/导航、每日奖励重复领取保护测试。
+- `cocos/assets/scripts/`：Cocos Creator 场景运行时桥接、启动组件和小院首页控制器脚手架；接入步骤见 `cocos/README.md`。
 - `src/i18n.ts`：中文、英语、阿拉伯语、西班牙语、日语、韩语初始文案。
 - `backend/001_schema.sql`：Supabase 数据表、索引和行级安全策略初稿。
 - `backend/API_CONTRACT.md`：登录、存档、经济、好友、拜访、排行榜和支付接口契约。
