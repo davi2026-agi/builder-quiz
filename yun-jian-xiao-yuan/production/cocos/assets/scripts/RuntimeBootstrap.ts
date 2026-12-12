@@ -1,4 +1,4 @@
-import { _decorator, Component, Label } from "cc";
+import { _decorator, Component, Label, director } from "cc";
 import type { YunJianRuntimeHost } from "./runtime-contract";
 
 const { ccclass, property } = _decorator;
@@ -20,7 +20,7 @@ export class YunJianRuntimeBootstrap extends Component {
       this.host = factory();
       await this.host.boot("zh-CN");
       this.setStatus("云间小院已启动");
-      this.node.emit("yun-jian-runtime-ready", this.host);
+      director.emit("yun-jian-runtime-ready", this.host);
     } catch (error) {
       this.setStatus(error instanceof Error ? error.message : "启动失败");
     }
